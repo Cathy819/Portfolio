@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulation de tableaux (Array)</title>
+    <style>
+        /* Style de base */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        /* Conteneur principal */
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        /* Titre */
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        /* Paragraphe pour afficher le tableau */
+        #tableau {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Groupes de formulaire */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Espacement entre l'input et le bouton */
+        }
+
+        /* Labels */
+        label {
+            color: #555;
+            font-size: 14px;
+            margin-left: 0px;
+            margin-right: 330px;
+        }
+
+        /* Champs de formulaire */
+        input[type="number"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+            width: 65%;
+            /*flex: 1;  Prend tout l'espace disponible */
+        }
+
+        input[type="number"]:focus {
+            border-color: #8B468C;
+            outline: none;
+            box-shadow: 0 0 5px rgba(139, 70, 140, 0.5);
+        }
+
+        /* Boutons */
+        button {
+            background-color: #8B468C;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 30%;
+        }
+
+        button:hover {
+            background-color: #D76CD9;
+        }
+
+        /* Bouton Trier */
+        .trier-btn {
+            width: 80%;
+            padding: 15px 25px; /* Taille plus grande */
+            font-size: 18px; /* Texte plus grand */
+            margin-top: 20px; /* Espacement en haut */
+        }
+    </style>
+</head>
+<body onload="afficherTableau()">
+    <div class="container">
+        <h2>Manipulation de tableau</h2>
+        <p id="tableau"></p>
+        
+        <!-- Ajouter un nombre -->
+        <label for="nouveauNombre">Ajouter un nombre :</label>
+        <div class="form-group">
+            <input type="number" id="nouveauNombre">
+            <button onclick="ajouterElement()">Ajouter</button>
+        </div>
+        
+        <!-- Supprimer un nombre -->
+        <label for="valeurSupprimee">Supprimer un nombre :</label>
+        <div class="form-group">
+            <input type="number" id="valeurSupprimee">
+            <button onclick="supprimerElement()">Supprimer</button>
+        </div>
+        
+        <!-- Bouton Trier -->
+        <button class="trier-btn" onclick="trierTableau()">Trier</button>
+    </div>
+
+    <script>
+        let nombres = [10, 5, 8, 3, 12];
+
+        function afficherTableau() {
+            document.getElementById("tableau").innerText = "Tableau : " + nombres.join(", ");
+        }
+
+        function ajouterElement() {
+            let nouveauNombre = parseInt(document.getElementById("nouveauNombre").value);
+            if (!isNaN(nouveauNombre)) {
+                nombres.push(nouveauNombre);
+                afficherTableau();
+            } else {
+                alert("Veuillez entrer un nombre valide.");
+            }
+        }
+
+        function supprimerElement() {
+            let valeurSupprimee = parseInt(document.getElementById("valeurSupprimee").value);
+            let index = nombres.indexOf(valeurSupprimee);
+            if (index !== -1) {
+                nombres.splice(index, 1);
+                afficherTableau();
+            } else {
+                alert("Valeur non trouvée dans le tableau.");
+            }
+        }
+
+        function trierTableau() {
+            nombres.sort((a, b) => a - b);
+            afficherTableau();
+        }
+    </script>
+</body>
+</html>

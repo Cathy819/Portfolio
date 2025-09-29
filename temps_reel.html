@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horloge en temps réel</title>
+    <style>
+        /* Style de base */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        /* Conteneur principal */
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* Titre */
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        /* Champ de l'horloge */
+        #horloge {
+            font-size: 32px; /* Taille de police plus grande */
+            font-weight: bold; /* Texte en gras */
+            color: #8B468C; /* Couleur violette */
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #8B468C; /* Bordure violette */
+            border-radius: 10px; /* Coins arrondis */
+            background-color: #f9f9f9; /* Fond légèrement gris */
+            width: 200px; /* Largeur fixe */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombre légère */
+            transition: transform 0.3s ease; /* Animation au survol */
+        }
+
+        /* Effet au survol */
+        #horloge:hover {
+            transform: scale(1.05); /* Agrandissement léger */
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2); /* Ombre plus prononcée */
+        }
+
+        /* Label */
+        label {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body onload="afficherHeure()">
+    <div class="container">
+        <h2>Heure en temps réel</h2>
+        <label for="horloge">Heure actuelle :</label>
+        <input type="text" id="horloge" readonly>
+    </div>
+
+    <script>
+        function afficherHeure() {
+            let maintenant = new Date();
+            let heures = String(maintenant.getHours()).padStart(2, '0');
+            let minutes = String(maintenant.getMinutes()).padStart(2, '0');
+            let secondes = String(maintenant.getSeconds()).padStart(2, '0');
+            let heureActuelle = `${heures}:${minutes}:${secondes}`;
+            
+            document.getElementById("horloge").value = heureActuelle;
+            setTimeout(afficherHeure, 1000);
+        }
+    </script>
+</body>
+</html>

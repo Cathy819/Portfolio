@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de prêt hypothécaire</title>
+    <style>
+        /* Style de base */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Conteneur principal */
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        /* Titre */
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        /* Groupes de formulaire */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Champs de formulaire */
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            border-color: #8B468C;
+            outline: none;
+            box-shadow: 0 0 5px rgba(139, 70, 140, 0.5);
+        }
+
+        /* Bouton */
+        .btn {
+            background-color: #8B468C;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #D76CD9;
+        }
+
+        /* Résultat */
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Calculateur de Prêt Hypothécaire</h2>
+        <div class="form-group">
+            <label for="montant">Montant du prêt (€) :</label>
+            <input type="number" id="montant" step="0.01" class="form-input">
+        </div>
+        <div class="form-group">
+            <label for="taux">Taux d'intérêt annuel (%) :</label>
+            <input type="number" id="taux" step="0.01" class="form-input">
+        </div>
+        <div class="form-group">
+            <label for="duree">Durée du prêt (années) :</label>
+            <input type="number" id="duree" class="form-input">
+        </div>
+        <button onclick="calculerPaiement()" class="btn">Calculer</button>
+        <p id="resultat" class="result"></p>
+    </div>
+
+    <script>
+        function calculerPaiement() {
+            let montant = parseFloat(document.getElementById("montant").value);
+            let tauxAnnuel = parseFloat(document.getElementById("taux").value);
+            let duree = parseInt(document.getElementById("duree").value);
+            
+            if (isNaN(montant) || montant <= 0) {
+                alert("Veuillez entrer un montant de prêt valide.");
+                return;
+            }
+            
+            if (isNaN(tauxAnnuel) || tauxAnnuel <= 0) {
+                alert("Veuillez entrer un taux d'intérêt valide.");
+                return;
+            }
+            
+            if (isNaN(duree) || duree <= 0) {
+                alert("Veuillez entrer une durée valide.");
+                return;
+            }
+            
+            let r = (tauxAnnuel / 100) / 12;
+            let n = duree * 12;
+            let M = montant * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            
+            document.getElementById("resultat").innerText = "Paiement mensuel : " + M.toFixed(2) + " €";
+        }
+    </script>
+</body>
+</html>
